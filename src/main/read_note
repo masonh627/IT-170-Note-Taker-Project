@@ -1,1 +1,16 @@
+# Shows the contents of one note
+def read_note(file_name):
+    try:
+        # Open the note from the notes folder
+        file = open("notes/" + file_name, "r")
 
+
+        # Print every line in the file
+        for line in file:
+            print(line, end="")
+
+
+        file.close()
+    except FileNotFoundError:
+        # Runs if the note does not exist
+        print("Note not found.")
