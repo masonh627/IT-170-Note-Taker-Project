@@ -156,23 +156,24 @@ def main_function():
         choice = input(">> ").lower().strip()
 
         if choice == "c":
+                
             print("\n --- CREATE NOTE ---")
+            new_note()
+            # name = input("Enter note name: ")
+            # print("Enter your note below. When finished, type [END]")
 
-            name = input("Enter note name: ")
-            print("Enter your note below. When finished, type [END]")
+            # notel = []
 
-            notel = []
+            # while True:
+            #     line = input()
+            #     if line == "END":
+            #         break
+            #     notel.append(line)
 
-            while True:
-                line = input()
-                if line == "END":
-                    break
-                notel.append(line)
+            # note_info = name + "\n" + "\n".join(notel) + "\n---\n"
 
-            note_info = name + "\n" + "\n".join(notel) + "\n---\n"
-
-            if saveNote(note_info, "notes", None):
-                print("\nNote saved!")
+            # if saveNote(note_info, "notes", None):
+            #     print("\nNote saved!")
         
         elif choice == "b":
             print("\n --- BROWSE NOTES ---")
@@ -184,6 +185,7 @@ def main_function():
 
         else:
             print("Invalid choice. Type either C,B,E")
+        
 def new_note():
     # Function by Carlos G
     """Asks for a note name, a category, and the note text one line at a time.
