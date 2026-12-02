@@ -141,7 +141,69 @@ def saveNote(noteData: str, noteFileName:str =None, saveLocation:str =None) -> b
 
     # By Default, return False
     return False
+def get_saved_notes(folder="."):
+    """Finds every saved note. A file counts as a note if its second line
+    is the 'Category: ...' line that new_note() writes.
+    Returns a list of (file name, lines).
 
+    Function Author: Christian Landa"""
+    notes = []
+    for fileName in os.listdir(folder):
+        if fileName.endswith(".txt"):
+            with open(os.path.join(folder, fileName), "r") as noteFile:
+                lines = noteFile.read().splitlines()
+            if len(lines) > 1 and lines[1].startswith("Category:"):
+                notes.append((fileName, lines))
+    return notes
+
+
+def categorize_notes(folder="."):
+    """ Groups the saved notes by their category and writes an organization plan.
+
+    Function Author: Christian Landa"""
+    categorized = {}
+    for fileName, lines in get_saved_notes(folder):
+        category = lines[1].replace("Category:", "").strip()
+        categorized.setdefault(category, []).append(lines[0])
+
+    if not categorized:
+        print("There are no notes to organize.")
+        return categorized
+
+    with open("organization_plan.txt", "w") as plan:
+        print("\n--=NOTES BY CATEGORY=--")
+        for category in sorted(categorized):
+            line = f"{category}: {', '.join(categorized[category])}"
+            print(line)
+            plan.write(line + "\n")
+    print("\nOrganization plan saved to organization_plan.txt")
+    return categorized
+
+
+def analyze_notes(folder="."):
+    """Shows basic stats about the saved notes.
+
+    Function Author: Christian Landa"""
+    word_counts = {}
+    all_words = Counter()
+
+    for fileName, lines in get_saved_notes(folder):
+        words = " ".join(lines[2:]).lower().split()   # skip name and category
+        word_counts[lines[0]] = len(words)
+        all_words.update(words)
+
+    if not word_counts:
+        print("There are no notes to analyze.")
+        return {}
+
+    total = sum(word_counts.values())
+    print("\n--=NOTES ANALYSIS=--")
+    print(f"Total notes: {len(word_counts)}")
+    print(f"Total words: {total}")
+    print(f"Average words per note: {total / len(word_counts):.1f}")
+    print(f"Longest note: {max(word_counts, key=word_counts.get)}")
+    print(f"Most common words: {all_words.most_common(5)}")
+    return word_counts
 
 def main_function():
     # Function by Elijah Morgan
