@@ -48,47 +48,22 @@ def browse_notes(filename='notes.txt'):
         # 4. User selection
         while True:
             try:
-                choice = int(input("\nEnter the number of the note that you want to read: "))
+                choice = int(input("\nEnter the number of the note that you want to read (Select [0] to Exit):"))
                 if choice == 0:
                     print("Exiting.")
-                    break
+                    return data
                 elif 1 <= choice <= len(data):
                     selected_note = data[choice -1 ]
                     print(f"\nREADING NOTE: \n-=={selected_note['title']} ==-\n")
                     print(selected_note['body'])
-                    print("-" * 43)
-                    break
+                    print("-" * 43)                 
                 else:
-                    print(f" Invalid choice. Please try again and select between 1 and {len(data)}.")
+                    print(f"\nInvalid choice! Please try again and select between 1 and {len(data)}.")
+                    continue
             except ValueError:
                 print("Please enter a valid number.")
-
-        while True:
-            again = input("\nDo you want to read another note? (y/n): ")
-            if again in ('y', 'yes'):
-                while True:
-                    try:
-                        choice = int(input("\nEnter the number of the note that you want to read: "))
-                        if choice == 0:
-                            print("Exiting.")
-                            break
-                        elif 1 <= choice <= len(data):
-                            selected_note = data[choice -1 ]
-                            print(f"\nREADING NOTE: \n-=={selected_note['title']} ==-\n")
-                            print(selected_note['body'])
-                            print("-" * 43)
-                            break
-                        else:
-                            print(f" Invalid choice. Please try again and select between 1 and {len(data)}.")
-                    except ValueError:
-                        print("Please enter a valid number.")
-                    break
-            elif again in ('n', 'no'):
-                print("Exiting.")
-                return data
-            else:
-                print("Please enter 'y' for Yes or 'n' for No.")
-        
+                continue  
+       
     except FileNotFoundError:
         print(f" Error: The file '{filename}' was not found.")
         return []
