@@ -242,20 +242,36 @@ def main_function():
             print("Invalid choice. Type either C,B,E")
         
 def new_note():
-    # Function by Carlos G
-    """Asks for a note name, a category, and the note text one line at a time.
-    Stops when the user types END. Returns (name, note_text),
-    or ("", "") if nothing was entered."""
+    """Collect a new note from the user.
+
+    Asks for a note name and a category, then reads
+    lines until the user types END or [END].
+
+    Parameters:
+        None (all input comes from input()).
+
+    Returns:
+        tuple: (name, note_text), or ("", "")
+        if the name or note is empty, so main
+        knows not to save anything. The second line
+        of note_text is "Category: ...", which
+        categorize_notes() and analyze_notes() use.
+
+    Function Writer: Carlos G
+    """
+# Get the note name and stop if it's blank
     name = input("Enter note name: ").strip()
     if not name:
         print("Note name can't be blank. Nothing saved.")
         return "", ""
-
+    # Get the category ("school" becomes "School"); blank becomes "General"
     category = input("Enter a category (School, Work, Personal...): ").strip().title()
     if not category:
         category = "General"
 
     print("Enter your note below. When finished, type END")
+
+# Collects the note one line at a time until END or [END] is typed
     lines = []
     while True:
         line = input()
@@ -264,11 +280,12 @@ def new_note():
         if line.strip():          # skip blank lines
             lines.append(line)
 
+    # Makes sure not to save an empty note
     if not lines:
         print("Note was empty. Nothing saved.")
         return "", ""
-
+    # Builds the final product of the new note: name, category line, then the note lines
     note_text = name + "\n" + "Category: " + category + "\n" + "\n".join(lines) + "\n"
     return name, note_text
 main_function()
-
+# ===== End of Carlos G's new_note() code =====
