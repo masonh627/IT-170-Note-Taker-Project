@@ -17,7 +17,8 @@ from collections import Counter
         
 
 def browse_notes(filename='notes.txt'):
-    """ Retrieves and displays all saved notes so the user can select and read a previous note. """
+    """ Retrieves and displays all saved notes so the user can select and read a previous note. 
+    Author: Manuel Gaerlan"""
     try:
         with open(filename,"r", encoding = "utf-8") as file:
             data = []
