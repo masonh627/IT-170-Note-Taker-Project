@@ -18,7 +18,7 @@ def browse_notes(filename='notes.txt'):
                     items = {
                         # First line acts as the title
                         "title": current_note[0], 
-                        "body": "\n".join(current_note)
+                        "body": "\n".join(current_note[1:])
                     }
                     data.append(items)
                     current_note = []
