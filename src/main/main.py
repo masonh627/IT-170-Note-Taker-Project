@@ -311,6 +311,5 @@ def new_note():               # ===== Here begins Carlos G's new_note() code ===
 
     # Return two values together as a tuple, so main gets the name
     # (for the file) and the text (to save) (W5 Tuples)
-    return name, note_text
-    # ===== End of Carlos G's new_note() code =====
+    return name, note_text                   # ===== End of Carlos G's new_note() code =====
 main_function()
