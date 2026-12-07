@@ -2,10 +2,8 @@ def new_note():
     """Collect a new note from the user.
     Asks for a note name and a category, then
      reads lines until the user types END or [END].
-
     Parameters:
         None (all input comes from input()).
-
     Returns:
         tuple: (name, note_text), or ("", "")
         if the name or note is empty, so main
