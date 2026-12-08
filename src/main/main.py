@@ -206,6 +206,8 @@ def main_function():
         print(f"\nHello {hostname}")
         print("[C] Create a new note")
         print("[B] Browse saved notes")
+        print("[O] Organize notes by category")
+        print("[A] Analyze notes")
         print("[E] Exit")
         
         choice = input(">> ").lower().strip()
@@ -213,7 +215,10 @@ def main_function():
         if choice == "c":
                 
             print("\n --- CREATE NOTE ---")
-            new_note()
+            name, note_text = new_note()
+            if name:
+                if saveNote(note_text, name):
+                    print("\nNote saved!") 
             # name = input("Enter note name: ")
             # print("Enter your note below. When finished, type [END]")
 
@@ -233,13 +238,19 @@ def main_function():
         elif choice == "b":
             print("\n --- BROWSE NOTES ---")
             browse_notes()
+                
+        elif choice == "o":
+            categorize_notes()
 
+        elif choice == "a":
+            analyze_notes()
+                
         elif choice == "e":
             print("Exiting")
             sys.exit(0)
 
         else:
-            print("Invalid choice. Type either C,B,E")
+            print("Invalid choice. Type either C, B, O, A, or E")
         
 def new_note():               # ===== Here begins Carlos G's new_note() code =====
     """Collect a new note from the user.
